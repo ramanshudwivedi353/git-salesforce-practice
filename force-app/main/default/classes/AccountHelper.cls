@@ -4,7 +4,7 @@ public class AccountHelper {
         List<Account> accountsToUpdate = new List<Account>();
         system.debug('accountsToUpdate====> ' + accountsToUpdate);
         for(Account acc : accList){
-            acc.Description = 'Updated via Apex';
+            acc.Description = 'Updated via Feature Branch';
             accountsToUpdate.add(acc);
         }
         system.debug('accountsToUpdate====> ');
