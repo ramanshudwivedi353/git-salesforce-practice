@@ -7,6 +7,6 @@ public class AccountHelper {
             acc.Description = 'Updated via Apex';
             accountsToUpdate.add(acc);
         }
-        system.debug('accountsToUpdate====> ' + accountsToUpdate);
+        system.debug('accountsToUpdate====> ');
     }
-}
+} 
