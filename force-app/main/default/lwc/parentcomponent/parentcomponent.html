@@ -1,0 +1,20 @@
+<template>
+    <lightning-card variant="Narrow" title="Hello Parent Component" icon-name="custom:custom14" slot="title">
+        <h1>{parentMessage}</h1>
+        <div>
+            <span style="color: blueviolet;">Calling the Child Component in Parent</span>
+            <c-childcomponent message ={childmsg} onchildevnt={handleChildEvent}></c-childcomponent>
+        </div>
+            <lightning-button 
+              variant="Brand"
+              label="Button in Parent Component" 
+              onclick={handleParentClick} 
+              
+            ></lightning-button>
+            <div if:true= {contactDetails}>
+                contactDetails got from the child component : {contactDetails.Name} - {contactDetails.Email}
+            </div>
+        <p slot="footer">@ RD LWC 2026</p>
+    </lightning-card>
+
+</template>

@@ -1,0 +1,28 @@
+<template>
+    <lightning-card variant="Narrow" title="Create Contact Component" icon-name="standard:Contact">
+        <lightning-button variant="brand" label="Create Contact" onclick={handleCreateContact}
+            slot="actions"></lightning-button>
+        <div class="slds-p-horizontal_small">
+
+            <lightning-input type="text" label="First Name" name="firstName" value={firstName}
+                onchange={handleInputChnage}></lightning-input>
+            <lightning-input type="text" label="Last Name" value={lastName} name="lastName"
+                onchange={handleInputChnage}></lightning-input>
+            <lightning-input type="email" label="Email" value={email} name="email" onchange={handleInputChnage}></lightning-input>
+            <lightning-input type="tel" label="Phone" value={phone} name="phone" onchange={handleInputChnage}></lightning-input>
+
+        </div>
+
+        <div lwc:if={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+
+        </div>
+        <div lwc:if={result}>
+            The Enter Contacts has been created - {result}
+        </div>
+        <div lwc:elseif={error}>
+            The Enter Contacts has not been created - {error}
+        </div>
+        <p slot="footer">Card Footer</p>
+    </lightning-card>
+</template>

@@ -1,0 +1,16 @@
+<template>
+    <lightning-card variant="Narrow" title="Hello Child Component" icon-name="custom:custom14" slot="title">
+        <lightning-button 
+              variant="Brand"
+              label="Button in Child Component" 
+              onclick={handleChildClick} 
+              
+            ></lightning-button>
+        <h1>{childMessage}</h1>
+        <div class="slds-text-align center">
+            message from parent : {message}
+        </div>
+        <p slot="footer">@ RD LWC 2026</p>
+    </lightning-card>
+
+</template>

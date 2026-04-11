@@ -1,0 +1,23 @@
+<template>
+    <lightning-card variant="Narrow" title="Hello Contacts" icon-name="custom:custom14" slot="title">
+        <lightning-button label="New" slot="actions"></lightning-button>
+        <div class="slds-p-horizontal_small">
+             <template for:each = {contacts} for:item="contact" for:index ="index">
+                <div key={contact.id} >
+
+                    Id: {contact.id} </br>
+                    Picture:  
+                    <img src={contact.picture} ></img> </br>
+                    Name: {contact.name}</br>
+                    Phone: {contact.phone}</br>
+                   
+                    Company: {contact.company}</br>
+                    Address: {contact.address}
+
+                </div>
+                </template>
+        </div>
+        
+        <p slot="footer">@ RD LWC 2026</p>
+    </lightning-card>
+</template>

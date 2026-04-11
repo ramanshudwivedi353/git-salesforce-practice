@@ -1,0 +1,28 @@
+<apex:page >
+    <script>
+    function varscope()
+    {
+        var myname = 'Ramanshu Dwivedi'; // as it define inside function can not be use outside the function it will give error its var property 
+        
+    }
+    //console.log('name======>'+myname);
+    
+    // WITHOUT return
+    function addWithoutReturn(a, b) {
+        let sum = a + b;
+        // sum is calculated but lost forever!
+    }
+    
+    let result1 = addWithoutReturn(5, 3);
+    console.log(result1);  // Output: undefined (nothing came back!)
+    
+    // WITH return
+    function addWithReturn(a, b) {
+        let sum = a + b;
+        return sum;  // This SENDS the value back
+    }
+    
+    let result2 = addWithReturn(5, 3);
+    console.log(result2);  // Output: 8 (we got the value!)
+    </script>
+</apex:page>

@@ -1,0 +1,37 @@
+<template>
+    <lightning-card variant="Narrow" title="Hello" icon-name="custom:custom14" slot="title">
+        <lightning-spinner 
+          alternative-text="Loading" 
+          size="xx-small"
+          variant="base"
+          if:true={isloading}
+        ></lightning-spinner>
+        <lightning-button label="New" slot="actions" onclick={handelGetOppties}></lightning-button>
+        <div class="slds-p-horizontal_small">
+            <h1 class="slds-text-heading_large 
+            slds-text-align_center 
+            slds-m-around_large">
+                {message}
+            </h1>
+            <p lwc:if={wiredSayHello.data}>
+                success- {wiredSayHello.data} 
+            </p>
+            <p lwc:elseif ={wiredSayHello.error}>
+                error- {wiredSayHello.error}
+            </p>
+            <div lwc:if = {wireMessageProperty.data}>
+            Wireproperty - {wireMessageProperty.data}    
+            </div>
+        </div>
+        <!-- Displaying the contact list record -->
+        <div class="slds-p-horizontal_small">
+            <template if:true={contactsList} for:each={contactsList} for:item="con" for:index="index">
+               <div key={con.Id}>
+                    {con.Name}
+               </div>
+            </template>
+        </div>
+        <p slot="footer">@ RD LWC 2026</p>
+    </lightning-card>
+
+</template>

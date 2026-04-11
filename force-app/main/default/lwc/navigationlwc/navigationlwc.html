@@ -1,0 +1,19 @@
+<template>
+    <lightning-card variant="Narrow" title="Hello Navigation" icon-name="custom:custom14" slot="title">
+        
+        <div class="slds-m-top_medium slds-m-bottom_x-large">
+        <p class="slds-m-bottom_medium">
+            Button group using simple buttons.
+        </p>
+
+        <!-- Button group: simple buttons -->
+        <lightning-button-group>
+            <lightning-button label="Detail Page" value ="Detail Page" ></lightning-button>
+            <lightning-button label="Home Page"   value ="Home Page" onclick={navigateToHome}></lightning-button>
+            <lightning-button label="Record Page" value ="Record Page"></lightning-button>
+        </lightning-button-group>
+    </div>
+        <p slot="footer">@ RD LWC 2026</p>
+    </lightning-card>
+
+</template>
