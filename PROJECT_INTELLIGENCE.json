@@ -1,0 +1,226 @@
+{
+  "project_metadata": {
+    "scan_date": "2026-04-13",
+    "project_name": "RDGITHUBLEARNSF2026",
+    "source_api_version": "66.0",
+    "default_package_path": "force-app",
+    "total_objects": 2,
+    "total_custom_objects": 1,
+    "total_standard_object_extensions": 1,
+    "total_custom_fields": 10,
+    "total_apex_classes": 8,
+    "total_apex_test_classes": 3,
+    "total_triggers": 3,
+    "total_lwc_components": 8,
+    "total_lwc_jest_tests": 0,
+    "integrations": [
+      "LWC to Apex via @AuraEnabled methods",
+      "LWC @wire data access",
+      "Salesforce static resource usage",
+      "Salesforce NavigationMixin",
+      "No external HTTP callouts detected"
+    ],
+    "overall_complexity": "MEDIUM",
+    "complexity_notes": [
+      "The metadata footprint is small, but it includes Apex services, triggers, custom metadata objects, and several LWC interaction patterns.",
+      "Some implementation is production-oriented, especially DiceRollService validation and stripInaccessible usage.",
+      "Some implementation is learning-stage, including alert calls, hard-coded record IDs, debug logging, missing LWC tests, and inactive trigger handler delegation."
+    ]
+  },
+  "code_patterns_detected": {
+    "trigger_pattern": "Mixed. ContactPhoneSync follows a thin Trigger to Handler to Test pattern. AccountPriorityUpdate is bulk-aware but contains logic directly in the trigger. OpportunityTrigger delegates intent to OpportunityOwnerManagerController, but the handler call is currently commented out.",
+    "apex_pattern": "Mixed. Stronger service pattern in DiceRollService with validation, wrapper DTOs, with sharing, cacheable read methods, and stripInaccessible before insert. Other classes are simpler learning examples and need more CRUD/FLS checks, input validation, and tests.",
+    "lwc_pattern": "Learning and feature mix. Components use base Lightning components, @api, @wire, imperative Apex, custom events, NavigationMixin, static resources, tracked state, and toast notifications. Several components still use alert, console logging, hard-coded IDs, and have no Jest coverage.",
+    "integration_pattern": "Internal Salesforce integration only. Detected LWC-to-Apex calls and static resource assets. No HttpRequest, @RestResource, Named Credential, Continuation, HttpCalloutMock, fetch, or XMLHttpRequest usage found.",
+    "test_pattern": "Apex tests exist for AccountPriorityUpdate and DiceRollService. DiceRollServiceTest covers happy path, validation, boundaries, defaults, JSON serialization, notation, roller assignment, and getActiveUsers. No tests were found for CreateContactApexClass, HelloWorld, OpportunityOwnerManagerController, OpportunityTrigger, or LWCs."
+  },
+  "ai_skills_discovered": {
+    "trigger_development": {
+      "level": "INTERMEDIATE",
+      "pattern": "Bulk-aware collection processing is present, but trigger logic should move consistently into handlers with recursion guards and operation-specific methods.",
+      "examples": [
+        "AccountPriorityUpdate",
+        "OpportunityTrigger",
+        "OpportunityOwnerManagerController",
+        "ContactPhoneSyncHandler"
+      ],
+      "future_standard": "Use one trigger per object, delegate all behavior to a handler/service layer, keep SOQL/DML outside loops, handle insert/update/delete/undelete explicitly, and test bulk scenarios."
+    },
+    "apex_development": {
+      "level": "ADVANCED",
+      "strengths": [
+        "Service class pattern with DiceRollService",
+        "Input validation with AuraHandledException for LWC-safe errors",
+        "DTO/wrapper usage for Apex to LWC contracts",
+        "Cacheable read method usage",
+        "Security.stripInaccessible before DML in DiceRollService",
+        "Bulk collection usage in trigger-related code"
+      ],
+      "improvement_targets": [
+        "Add CRUD/FLS checks consistently for all Apex exposed to LWC",
+        "Remove debug logging and commented production logic before deployment",
+        "Avoid hard-coded IDs in LWC/Apex flows",
+        "Add tests for untested Apex classes and controllers",
+        "Use consistent naming and formatting"
+      ]
+    },
+    "lwc_development": {
+      "level": "INTERMEDIATE",
+      "components": 8,
+      "patterns": [
+        "Base Lightning components",
+        "Parent-child @api communication",
+        "Custom event dispatch",
+        "Imperative Apex calls",
+        "@wire Apex calls",
+        "NavigationMixin",
+        "Toast notifications",
+        "Static resource image and audio usage"
+      ],
+      "improvement_targets": [
+        "Replace alert with toast or inline UI state",
+        "Add Jest tests for behavior and Apex interactions",
+        "Avoid hard-coded record IDs",
+        "Normalize loading, success, and error state handling",
+        "Avoid mutating wired data after deep clone unless the mutation is intentional UI-only state"
+      ]
+    },
+    "integration_expertise": {
+      "level": "FOUNDATIONAL",
+      "integration_count": 4,
+      "detected_integrations": [
+        "CreateContactApexClass.createContactRecord consumed by createcontactcomponent",
+        "DiceRollService.rollAndSave consumed by diceRoller",
+        "DiceRollService.getActiveUsers consumed by diceRoller",
+        "HelloWorld Apex methods consumed by helloWorld"
+      ],
+      "external_integration_count": 0,
+      "future_standard": "For future external integrations, use Named Credentials, typed DTOs, retry strategy where appropriate, HttpCalloutMock tests, and no secrets in source."
+    },
+    "testing_expertise": {
+      "level": "INTERMEDIATE",
+      "average_coverage": "UNKNOWN_NOT_RUN",
+      "coverage_basis": "Local source scan only. Org-level Apex coverage was not queried.",
+      "strong_examples": [
+        "DiceRollServiceTest",
+        "AccountPriorityUpdateTest"
+      ],
+      "gaps": [
+        "No LWC Jest test files detected",
+        "No Apex tests detected for CreateContactApexClass",
+        "No Apex tests detected for HelloWorld",
+        "No Apex tests detected for OpportunityOwnerManagerController",
+        "No direct bulk tests for OpportunityTrigger behavior because handler invocation is commented"
+      ]
+    }
+  },
+  "object_model": {
+    "objects": [
+      {
+        "api_name": "Account",
+        "type": "standard_object_extension",
+        "fields": [
+          {
+            "api_name": "Account_Priority__c",
+            "type": "Picklist",
+            "values": [
+              "High",
+              "Medium",
+              "Low"
+            ]
+          }
+        ]
+      },
+      {
+        "api_name": "Dice_Roll__c",
+        "type": "custom_object",
+        "name_field": "AutoNumber",
+        "fields": [
+          {
+            "api_name": "Dice_Notation__c",
+            "type": "Text"
+          },
+          {
+            "api_name": "Had_Critical__c",
+            "type": "Checkbox"
+          },
+          {
+            "api_name": "Modifier__c",
+            "type": "Number"
+          },
+          {
+            "api_name": "Number_of_Dice__c",
+            "type": "Number"
+          },
+          {
+            "api_name": "Results_JSON__c",
+            "type": "LongTextArea"
+          },
+          {
+            "api_name": "Roller__c",
+            "type": "Lookup",
+            "reference_to": "User",
+            "relationship_name": "Dice_Rolls"
+          },
+          {
+            "api_name": "Sides__c",
+            "type": "Picklist",
+            "values": [
+              "4",
+              "6",
+              "8",
+              "10",
+              "12",
+              "20"
+            ]
+          },
+          {
+            "api_name": "Sum_of_Dice__c",
+            "type": "Number"
+          },
+          {
+            "api_name": "Total__c",
+            "type": "Number"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      "Dice_Roll__c.Roller__c lookup to User"
+    ]
+  },
+  "best_practices_found": [
+    "Apex classes exposed to LWC generally use with sharing where present.",
+    "DiceRollService performs clear server-side validation before DML.",
+    "DiceRollService uses Security.stripInaccessible before creating Dice_Roll__c records.",
+    "DiceRollService.getActiveUsers is marked cacheable=true for read-only UI data.",
+    "Trigger-related code uses sets, maps, and list DML instead of SOQL/DML inside loops.",
+    "Apex tests use @IsTest and @testSetup where appropriate.",
+    "LWC components use Lightning base components and platform events such as ShowToastEvent.",
+    "package.json includes lint, Jest, Prettier, Husky, and lint-staged scripts."
+  ],
+  "best_practices_to_enforce_for_future_tasks": [
+    "Keep all trigger logic out of trigger bodies; use handlers and service classes.",
+    "Use with sharing or inherited sharing on Apex classes unless there is a documented reason not to.",
+    "Apply CRUD/FLS checks for all Apex that reads or writes user-visible data.",
+    "Use @AuraEnabled(cacheable=true) only for read-only methods.",
+    "Never put SOQL, SOSL, or DML inside loops.",
+    "Use typed wrappers for LWC contracts when payloads have multiple fields.",
+    "Return user-safe errors with AuraHandledException for expected UI failures.",
+    "Avoid alert in LWC; use toast, inline validation, or visible state.",
+    "Do not hard-code record IDs, profile names, org IDs, URLs, or secrets in source.",
+    "Add Apex tests for every Apex behavior change and Jest tests for meaningful LWC behavior.",
+    "Use Test.startTest and Test.stopTest around the behavior under test.",
+    "Test bulk paths with at least 200 records when triggers or shared services are changed.",
+    "Use HttpCalloutMock and Named Credentials for future external callouts.",
+    "Run formatting and relevant tests before marking work complete."
+  ],
+  "future_task_operating_rules": [
+    "Read PROJECT_INTELLIGENCE.json and companion guidance files before changing Salesforce code.",
+    "Prefer existing repo patterns when they are sound; upgrade learning-stage patterns to Salesforce best practices when touched.",
+    "For Apex changes, evaluate sharing, CRUD/FLS, bulk safety, exception handling, and test coverage.",
+    "For LWC changes, evaluate data flow, loading state, error state, accessibility, platform UI patterns, and Jest coverage.",
+    "For metadata changes, update related permissions, layouts, list views, and tests when applicable.",
+    "Document any intentional deviation from these rules in the final response."
+  ]
+}
